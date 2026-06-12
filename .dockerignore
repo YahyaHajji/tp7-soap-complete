@@ -1,0 +1,7 @@
+target/
+.git/
+.github/
+*.log
+*.tmp
+*.class
+README_CLOUD.md

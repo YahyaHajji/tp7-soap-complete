@@ -1,0 +1,1 @@
+web: java -cp target/classes com.tp7.soap.server.SoapServer

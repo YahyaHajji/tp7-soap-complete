@@ -1,0 +1,2 @@
+runtime: java8
+entrypoint: java -cp target/classes com.tp7.soap.server.SoapServer

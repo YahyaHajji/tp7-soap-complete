@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="tp7-soap" activeEnvironment="Default" name="TP7 SOAP Project" resourceRoot="" soapui-version="5.9.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
+  <con:settings/>
+  <con:interface xsi:type="con:WsdlInterface" id="user-service" wsaVersion="NONE" name="UserService" type="wsdl" bindingName="{http://service.soap.tp7.com/}UserServicePortBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8090/user-service?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:settings/>
+    <con:definitionCache type="TEXT" rootPart="http://localhost:8090/user-service?wsdl"/>
+    <con:endpoints>
+      <con:endpoint>http://localhost:8090/user-service</con:endpoint>
+    </con:endpoints>
+    <con:operation name="addUser" id="8b8915ec-89f5-4fde-a9c6-ed9afffac101" isOneWay="false" type="Request-Response">
+      <con:settings/>
+      <con:call name="Request addUser" id="d41ebc29-262f-4368-a42a-baf751b0a7c3">
+        <con:settings><con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting></con:settings>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:8090/user-service</con:endpoint>
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ser="http://service.soap.tp7.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ser:addUser>
+         <arg0>1</arg0>
+         <arg1>John Doe</arg1>
+         <arg2>john@example.com</arg2>
+      </ser:addUser>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      <con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:call>
+    </con:operation>
+    <con:operation name="findUser" id="4f221c37-91ce-4a0b-acdf-16f77ddc86df" isOneWay="false" type="Request-Response">
+      <con:settings/>
+      <con:call name="Request SOAP Fault" id="bbc8f0d2-0311-4986-953b-299684eb29cd">
+        <con:settings/>
+        <con:encoding>UTF-8</con:encoding>
+        <con:endpoint>http://localhost:8090/user-service</con:endpoint>
+        <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ser="http://service.soap.tp7.com/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ser:findUser>
+         <arg0>99</arg0>
+      </ser:findUser>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request>
+      <con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508"/><con:wsrmConfig version="1.2"/></con:call>
+    </con:operation>
+  </con:interface>
+  <con:properties/>
+<con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>
